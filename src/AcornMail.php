@@ -32,7 +32,7 @@ class AcornMail
 
         return $name && ! Str::is($name, 'Example')
             ? $name
-            : get_bloginfo('name', 'display');
+            : wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
     }
 
     protected function fromAddress(): string
